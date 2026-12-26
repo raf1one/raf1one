@@ -33,10 +33,10 @@ const x0 = 14
 const y0 = 25
 const frame = 0.07
 const duration = Number(((weeks * 7 + 40) * frame).toFixed(2))
-const initialFrame = 75 // Start partway across the board, with the tail in view.
+const initialFrame = 75 // Start partway across the board, with the bubbles in view.
 const delay = i => ((i - initialFrame) * frame).toFixed(2) + 's'
 
-// Slither down one week and up the next. Each tile and the head share a clock.
+// Swim down one week and up the next. Each tile and the head share a clock.
 for (let x = 0; x < weeks; x++) {
   for (let i = 0; i < 7; i++) {
     const y = x % 2 ? 6 - i : i
@@ -54,9 +54,8 @@ for (let i = 1; i <= 4; i++) points.push([points.at(-1)[0] + step, points.at(-1)
 const track = points.map(([x, y], i) =>
   `${(100 * i * frame / duration).toFixed(3)}%{transform:translate(${x}px,${y}px)}`
 ).join('\n')
-const tail = ['#168271', '#19ad83', '#3ad896', '#70f695', '#beff92']
-const snake = tail.map((color, i) =>
-  `<use href="#tile" fill="${color}" style="animation-delay:${delay(tail.length - i)}"/>`
+const bubbles = [2, 4, 6].map((lag, i) =>
+  `<circle r="${1.7 - i * .4}" cx="2" cy="2" fill="#87ecff" opacity="${.9 - i * .2}" style="animation-delay:${delay(lag)}"/>`
 ).join('\n')
 
 function render(animated) {
@@ -64,16 +63,20 @@ function render(animated) {
 <title id="title">raf1one · ${active} active days · ${dates[0]} to ${dates.at(-1)}</title>
 ${animated ? `<style>
 @media (prefers-reduced-motion: no-preference) {
-  #snake {display:inline}
+  #swimmer {display:inline}
   #food use {animation: eat ${duration}s linear infinite}
-  #snake > * {animation: travel ${duration}s ${delay(0)} steps(1) infinite}
-  #cat {animation: hop ${duration}s ${delay(0)} steps(2) infinite}
+  #swimmer > * {animation: travel ${duration}s ${delay(0)} steps(1) infinite}
+  #jelly {animation: float 2.2s ease-in-out alternate infinite}
+  #tentacles {animation: wiggle 1.1s steps(2) alternate infinite}
+  .bubble {animation: rise 3s linear infinite}
   #eyes {animation: blink 5s steps(1) infinite}
   #heart {animation: love ${duration}s ${delay(0)} steps(3) infinite}
 }
 @keyframes eat {0%,12%{opacity:0} 17%,100%{opacity:1}}
 @keyframes blink {96%{opacity:1} 97%,99%{opacity:0}}
-@keyframes hop {90%,95%,100%{transform:translateY(0)} 92%,97%{transform:translateY(-4px)}}
+@keyframes float {from{transform:translateY(2px)} to{transform:translateY(-3px)}}
+@keyframes wiggle {to{transform:translateX(1px)}}
+@keyframes rise {0%{opacity:0} 25%,70%{opacity:1} 100%{opacity:0;transform:translateY(-18px)}}
 @keyframes love {0%,90%{opacity:0} 92%,98%{opacity:1;transform:translateY(-4px)} 100%{opacity:0}}
 @keyframes travel {
 ${track}
@@ -88,7 +91,7 @@ ${track}
 </defs>
 <rect width="480" height="86" fill="#151631"/>
 <g font-family="monospace" font-size="8" font-weight="bold" letter-spacing="1">
-  <text x="31" y="16" fill="#fff1d9">CONTRIBUTION RUN</text>
+  <text x="31" y="16" fill="#fff1d9">CONTRIBUTION TIDE</text>
   <text x="465" y="16" fill="#a0fa85" text-anchor="end">${active} ACTIVE DAYS</text>
 </g>
 <path fill="#a0fa85" d="M15 9h9v1h1v2h1v5h-3v-2h-7v2h-3v-5h1v-2h1z"/>
@@ -97,24 +100,37 @@ ${track}
 <g id="food">
 ${tiles.join('\n')}
 </g>
-${animated ? `<g id="snake" display="none">
-${snake}
+${animated ? `<g id="swimmer" display="none">
+${bubbles}
 <g>
-  <rect x="-1" y="-1" width="7" height="7" fill="#fff5c4" rx="1"/>
-  <path fill="#151631" d="M0 1h2v2H0zM4 1h2v2H4z"/>
+  <path fill="#ff9ace" d="M-2 1h1v-2h2v-1h3v1h2v2h1v4h-9z"/>
+  <path fill="#ffdef4" d="M0 0h2v1H0zM-1 5h2v2h-2zM2 5h1v3H2zM4 5h2v2H4z"/>
+  <path fill="#30193f" d="M0 2h1v2H0zM4 2h1v2H4zM2 4h1v1H2z"/>
 </g>
 </g>` : ''}
-<!-- Station cat -->
-<path fill="#302e51" d="M404 72h59v2h-59z"/>
-<path id="heart" fill="#ff778a" d="M414 34h2v-2h4v2h2v-2h4v2h2v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2z"/>
-<g id="cat">
-  <g transform="translate(414 40) scale(2)" shape-rendering="crispEdges">
-    <path fill="#ff9959" d="M2 1h2v1h1v1h1v1h5V3h1V2h1V1h2v12h2v-3h1V8h2v5h-1v2h-4v1H2v-2H1v-2H0V8h1V6h1z"/>
-    <path fill="#ffc67d" d="M3 3h1v1h1v1H3zM13 3h1v2h-2V4h1zM2 6h2v1H2zM18 8h2v2h-2z"/>
-    <path fill="#c8584b" d="M6 4h1v2H6zM8 4h1v3H8zM10 4h1v2h-1zM13 11h2v1h-2zM13 13h2v1h-2z"/>
-    <path fill="#fff1d6" d="M5 10h5v1h1v3h-1v2H4v-2H3v-3h2zM11 15h2v1h-2z"/>
-    <path fill="#342343" id="eyes" d="M3 8h2v2H3zM10 8h2v2h-2z"/>
-    <path fill="#342343" d="M7 10h1v1H7zM6 11h1v1H6zM8 11h1v1H8zM6 14h1v2H6z"/>
+<!-- Jellyfish and bubbles -->
+<g fill="none" stroke="#7cdcfb" stroke-width="1">
+  <circle class="bubble" cx="408" cy="58" r="2.5"/>
+  <circle class="bubble" style="animation-delay:-1.6s" cx="413" cy="49" r="1.5"/>
+  <circle class="bubble" style="animation-delay:-.9s" cx="462" cy="65" r="2"/>
+  <circle class="bubble" style="animation-delay:-2.1s" cx="457" cy="49" r="1.5"/>
+</g>
+<path id="heart" fill="#ff778a" d="M449 30h2v-2h4v2h2v-2h4v2h2v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2z"/>
+<g id="jelly">
+  <g transform="translate(414 31) scale(2)" shape-rendering="crispEdges">
+    <g id="tentacles">
+      <path fill="#bb82ea" d="M4 11h2v3H5v2h1v2H4v-1H3v-4h1zM13 11h2v4h1v3h-2v-2h-1zM9 11h2v5h-1v3H8v-4h1z"/>
+      <path fill="#ffabd9" d="M2 11h2v3H3v2H1v-3h1zM6 11h2v3H7v2h1v3H6v-2H5v-4h1zM11 11h2v5h-1v4h-2v-5h1zM15 11h2v2h1v3h-2v-2h-1z"/>
+    </g>
+    <path fill="#e762a4" d="M6 0h7v1h2v1h1v1h1v2h1v2h1v5h-1v1h-3v-1h-2v1h-3v-1H8v1H5v-1H3v1H1v-1H0V7h1V5h1V3h1V2h1V1h2z"/>
+    <path fill="#ff95c5" d="M6 0h7v1h2v1h1v2h1v2h1v5h-3v-1h-2v1H9v-1H7v1H4v-1H2v1H0V7h1V5h1V3h1V2h1V1h2z"/>
+    <path fill="#ffd5ea" d="M5 2h4v1H6v1H4V3h1zM3 5h1v1H3zM11 2h1v1h-1z"/>
+    <path fill="#ff577e" d="M2 9h3v1H2zM14 9h3v1h-3z"/>
+    <g id="eyes">
+      <path fill="#32204f" d="M4 6h2v3H4zM13 6h2v3h-2z"/>
+      <path fill="#fff4eb" d="M4 6h1v1H4zM13 6h1v1h-1z"/>
+    </g>
+    <path fill="#502150" d="M8 8h1v1h1V8h1v1h-1v1H9V9H8z"/>
   </g>
 </g>
 </svg>\n`

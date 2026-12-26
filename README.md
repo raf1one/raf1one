@@ -26,20 +26,19 @@ Uses replay peaks, transcripts, and viewer comments to find highlights and cut v
 <p>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/raf1one/raf1one/profile-art/still.svg">
-  <img src="https://raw.githubusercontent.com/raf1one/raf1one/profile-art/run.svg" width="100%" alt="A pixel snake eats the green squares on my GitHub contribution calendar while a ginger cat watches.">
+  <img src="https://raw.githubusercontent.com/raf1one/raf1one/profile-art/run.svg" width="100%" alt="A tiny jellyfish swims through the green squares on my GitHub contribution calendar toward a pink jellyfish.">
 </picture>
 </p>
 
 <details>
-<summary>🐾 Pet the station cat</summary>
+<summary>🪼 Boop the jellyfish</summary>
 
 ```text
-  /\_/\
- ( o.o )   +1 morale
-  > ^ <    -1 uncommitted bug
+    .-"""-.
+   ( ˶ᵔ ᵕ ᵔ˶ )   Ubur-ubur ikan lele,
+    ︶︶︶    CI udah ijo, gas merge le!
+    ∿ ∿ ∿
 ```
-
-The cat has approved your pull request. CI is still thinking.
 
 </details>
 

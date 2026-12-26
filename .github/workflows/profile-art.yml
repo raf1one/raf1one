@@ -26,8 +26,8 @@ jobs:
       - name: Update only the artwork branch
         run: |
           if git ls-remote --exit-code --heads origin profile-art; then
-            git fetch --depth=1 origin refs/heads/profile-art:refs/remotes/origin/profile-art
-            git switch --track origin/profile-art
+            git fetch --depth=1 origin refs/heads/profile-art
+            git switch --detach FETCH_HEAD
           else
             git switch --orphan profile-art
           fi
